@@ -3,7 +3,7 @@ import sbt.{ModuleID, _}
 
 object AppDependencies {
 
-  private val bootstrapVersion = "10.8.0"
+  private val bootstrapVersion = "10.10.0"
 
   private val compile = Seq(
     ws,
