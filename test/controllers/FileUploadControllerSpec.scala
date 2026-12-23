@@ -43,7 +43,7 @@ class FileUploadControllerSpec extends TestFixture {
       val mockResponse = createMockResponse(OK, "")
       val mockRequest  = mock[WSRequest]
 
-      when(mockRequest.post(any[JsValue]())(any())).thenReturn(Future.successful(mockResponse))
+      when(mockRequest.post(any[JsValue]())(using any())).thenReturn(Future.successful(mockResponse))
       when(fileUploaderController.wSClient.url(any())).thenReturn(mockRequest)
 
       val result =
