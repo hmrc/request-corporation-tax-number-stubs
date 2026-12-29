@@ -1,25 +1,20 @@
-import uk.gov.hmrc.DefaultBuildSettings.{defaultSettings, scalaSettings}
+import uk.gov.hmrc.DefaultBuildSettings.targetJvm
 
-val appName = "request-corporation-tax-number-stubs"
+ThisBuild / scalaVersion := "3.9.0"
+ThisBuild / majorVersion := 1
+ThisBuild / targetJvm := "jvm-21"
 
-lazy val microservice = Project(appName, file("."))
+lazy val microservice = Project("request-corporation-tax-number-stubs", file("."))
   .enablePlugins(play.sbt.PlayScala, SbtDistributablesPlugin)
   .disablePlugins(JUnitXmlReportPlugin) // Required to prevent https://github.com/scalatest/scalatest/issues/1427
-  .settings(scalaSettings)
-  .settings(defaultSettings())
+  .settings(PlayKeys.playDefaultPort := 9203)
   .settings(CodeCoverageSettings())
   .settings(
-    scalaVersion := "3.3.9",
-    libraryDependencies ++= AppDependencies(),
-    Test / parallelExecution := false,
-    Test / fork := false,
-    retrieveManaged := true,
-    routesGenerator := InjectedRoutesGenerator,
-    PlayKeys.playDefaultPort := 9203,
-    majorVersion := 1,
-    Test / parallelExecution := false,
-    scalacOptions -= "-Xmax-classfile-name",
-    scalacOptions += "-Wconf:cat=unused-imports&src=routes/.*:s"
+    scalacOptions ++= Seq(
+      "-feature",
+      "-Wconf:cat=unused-imports&src=routes/.*:s"
+    ),
+    libraryDependencies ++= AppDependencies()
   )
 
 addCommandAlias("scalafmtAll", "all scalafmtSbt scalafmt Test/scalafmt")
